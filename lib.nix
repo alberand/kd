@@ -79,7 +79,7 @@
     kconfigBuild = {config}:
       buildKernelConfig {
         inherit src version;
-        kconfig = kkconfig // pkgs.kconfigs."${config}";
+        kconfig = pkgs.kconfigs."${config}" // kkconfig;
       };
     build =
       (nixosSystem {

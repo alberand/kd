@@ -134,8 +134,8 @@ stdenv.mkDerivation rec {
           (path + "/nixos/modules/system/boot/kernel_config.nix")
           {
             settings =
-              kconfig
-              // (lib.optionalAttrs default kconfigs.default);
+              (lib.optionalAttrs default kconfigs.default)
+              // kconfig;
             _file = "structuredExtraConfig";
           }
         ];
